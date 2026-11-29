@@ -1,0 +1,105 @@
+vertical_accel_g,horizontal_accel_g,missed_pct,n_epochs,method
+"(-3.0, -1.5]","(0.0, 0.5]",1.285,389,DAS 3-axis (DAS-valid intervals only)
+"(-1.5, -1.0]","(0.0, 0.5]",0.3472,2592,DAS 3-axis (DAS-valid intervals only)
+"(-1.0, -0.5]","(0.0, 0.5]",0.03199,31263,DAS 3-axis (DAS-valid intervals only)
+"(-1.0, -0.5]","(0.5, 1.0]",0.0985,5076,DAS 3-axis (DAS-valid intervals only)
+"(-1.0, -0.5]","(1.0, 2.0]",0,11245,DAS 3-axis (DAS-valid intervals only)
+"(-1.0, -0.5]","(2.0, 3.0]",0.03478,5750,DAS 3-axis (DAS-valid intervals only)
+"(-1.0, -0.5]","(3.0, 4.0]",0,1513,DAS 3-axis (DAS-valid intervals only)
+"(-1.0, -0.5]","(4.0, 6.0]",0.4751,421,DAS 3-axis (DAS-valid intervals only)
+"(-0.5, 0.5]","(0.0, 0.5]",0.04289,4317954,DAS 3-axis (DAS-valid intervals only)
+"(-0.5, 0.5]","(0.5, 1.0]",0.03446,580431,DAS 3-axis (DAS-valid intervals only)
+"(-0.5, 0.5]","(1.0, 2.0]",0.02958,581501,DAS 3-axis (DAS-valid intervals only)
+"(-0.5, 0.5]","(2.0, 3.0]",0.01467,149978,DAS 3-axis (DAS-valid intervals only)
+"(-0.5, 0.5]","(3.0, 4.0]",0.04637,32348,DAS 3-axis (DAS-valid intervals only)
+"(-0.5, 0.5]","(4.0, 6.0]",0.05917,3380,DAS 3-axis (DAS-valid intervals only)
+"(0.5, 1.0]","(0.0, 0.5]",0.1915,39688,DAS 3-axis (DAS-valid intervals only)
+"(0.5, 1.0]","(0.5, 1.0]",0.438,7762,DAS 3-axis (DAS-valid intervals only)
+"(0.5, 1.0]","(1.0, 2.0]",0.2908,9628,DAS 3-axis (DAS-valid intervals only)
+"(0.5, 1.0]","(2.0, 3.0]",0.2414,4143,DAS 3-axis (DAS-valid intervals only)
+"(0.5, 1.0]","(3.0, 4.0]",0.1071,934,DAS 3-axis (DAS-valid intervals only)
+"(1.0, 1.5]","(0.0, 0.5]",0.7059,10342,DAS 3-axis (DAS-valid intervals only)
+"(1.0, 1.5]","(0.5, 1.0]",1.633,2878,DAS 3-axis (DAS-valid intervals only)
+"(1.0, 1.5]","(1.0, 2.0]",1.465,2935,DAS 3-axis (DAS-valid intervals only)
+"(1.0, 1.5]","(2.0, 3.0]",1.816,991,DAS 3-axis (DAS-valid intervals only)
+"(1.5, 2.0]","(0.0, 0.5]",3.776,2701,DAS 3-axis (DAS-valid intervals only)
+"(1.5, 2.0]","(0.5, 1.0]",4.893,1778,DAS 3-axis (DAS-valid intervals only)
+"(1.5, 2.0]","(1.0, 2.0]",4.878,1230,DAS 3-axis (DAS-valid intervals only)
+"(1.5, 2.0]","(2.0, 3.0]",6.889,479,DAS 3-axis (DAS-valid intervals only)
+"(2.0, 3.0]","(0.0, 0.5]",9.841,1829,DAS 3-axis (DAS-valid intervals only)
+"(2.0, 3.0]","(0.5, 1.0]",9.459,1681,DAS 3-axis (DAS-valid intervals only)
+"(2.0, 3.0]","(1.0, 2.0]",10.29,1574,DAS 3-axis (DAS-valid intervals only)
+"(2.0, 3.0]","(2.0, 3.0]",8.511,658,DAS 3-axis (DAS-valid intervals only)
+"(3.0, 4.5]","(0.0, 0.5]",11.6,457,DAS 3-axis (DAS-valid intervals only)
+"(3.0, 4.5]","(0.5, 1.0]",12.25,555,DAS 3-axis (DAS-valid intervals only)
+"(3.0, 4.5]","(1.0, 2.0]",16.2,642,DAS 3-axis (DAS-valid intervals only)
+"(-3.0, -1.5]","(0.0, 0.5]",1.803,610,EGI nav-frame
+"(-1.5, -1.0]","(0.0, 0.5]",0.3061,3920,EGI nav-frame
+"(-1.0, -0.5]","(0.0, 0.5]",0.05415,49864,EGI nav-frame
+"(-1.0, -0.5]","(0.5, 1.0]",0.03634,8255,EGI nav-frame
+"(-1.0, -0.5]","(1.0, 2.0]",0,18154,EGI nav-frame
+"(-1.0, -0.5]","(2.0, 3.0]",0.03367,8909,EGI nav-frame
+"(-1.0, -0.5]","(3.0, 4.0]",0,2649,EGI nav-frame
+"(-1.0, -0.5]","(4.0, 6.0]",0.2954,677,EGI nav-frame
+"(-0.5, 0.5]","(0.0, 0.5]",0.04605,7659883,EGI nav-frame
+"(-0.5, 0.5]","(0.5, 1.0]",0.02937,1045292,EGI nav-frame
+"(-0.5, 0.5]","(1.0, 2.0]",0.02754,1042145,EGI nav-frame
+"(-0.5, 0.5]","(2.0, 3.0]",0.01853,291374,EGI nav-frame
+"(-0.5, 0.5]","(3.0, 4.0]",0.02936,71518,EGI nav-frame
+"(-0.5, 0.5]","(4.0, 6.0]",0.0645,9303,EGI nav-frame
+"(0.5, 1.0]","(0.0, 0.5]",0.1745,69356,EGI nav-frame
+"(0.5, 1.0]","(0.5, 1.0]",0.3334,13497,EGI nav-frame
+"(0.5, 1.0]","(1.0, 2.0]",0.3241,16046,EGI nav-frame
+"(0.5, 1.0]","(2.0, 3.0]",0.3862,6992,EGI nav-frame
+"(0.5, 1.0]","(3.0, 4.0]",0.1289,1551,EGI nav-frame
+"(1.0, 1.5]","(0.0, 0.5]",0.8071,17099,EGI nav-frame
+"(1.0, 1.5]","(0.5, 1.0]",1.515,4952,EGI nav-frame
+"(1.0, 1.5]","(1.0, 2.0]",1.493,5023,EGI nav-frame
+"(1.0, 1.5]","(2.0, 3.0]",1.604,1746,EGI nav-frame
+"(1.0, 1.5]","(3.0, 4.0]",0.9592,417,EGI nav-frame
+"(1.5, 2.0]","(0.0, 0.5]",3.757,4844,EGI nav-frame
+"(1.5, 2.0]","(0.5, 1.0]",4.885,2989,EGI nav-frame
+"(1.5, 2.0]","(1.0, 2.0]",5.051,2336,EGI nav-frame
+"(1.5, 2.0]","(2.0, 3.0]",5.882,952,EGI nav-frame
+"(2.0, 3.0]","(0.0, 0.5]",9.091,3124,EGI nav-frame
+"(2.0, 3.0]","(0.5, 1.0]",10.06,2842,EGI nav-frame
+"(2.0, 3.0]","(1.0, 2.0]",10.6,2914,EGI nav-frame
+"(2.0, 3.0]","(2.0, 3.0]",9.883,1447,EGI nav-frame
+"(3.0, 4.5]","(0.0, 0.5]",13.45,751,EGI nav-frame
+"(3.0, 4.5]","(0.5, 1.0]",12.92,929,EGI nav-frame
+"(3.0, 4.5]","(1.0, 2.0]",15.36,1185,EGI nav-frame
+"(3.0, 4.5]","(2.0, 3.0]",11.46,349,EGI nav-frame
+"(-1.0, -0.5]","(0.0, 0.5]",0.05569,50282,Nz-only approximation
+"(-1.0, -0.5]","(0.5, 1.0]",0.03434,8737,Nz-only approximation
+"(-1.0, -0.5]","(1.0, 2.0]",0,20038,Nz-only approximation
+"(-1.0, -0.5]","(2.0, 3.0]",0.03083,9732,Nz-only approximation
+"(-1.0, -0.5]","(3.0, 4.0]",0.03644,2744,Nz-only approximation
+"(-1.0, -0.5]","(4.0, 6.0]",0.3086,648,Nz-only approximation
+"(-0.5, 0.5]","(0.0, 0.5]",0.04624,7616064,Nz-only approximation
+"(-0.5, 0.5]","(0.5, 1.0]",0.02966,1061997,Nz-only approximation
+"(-0.5, 0.5]","(1.0, 2.0]",0.02762,1064551,Nz-only approximation
+"(-0.5, 0.5]","(2.0, 3.0]",0.01802,294086,Nz-only approximation
+"(-0.5, 0.5]","(3.0, 4.0]",0.03244,70894,Nz-only approximation
+"(-0.5, 0.5]","(4.0, 6.0]",0.06748,8892,Nz-only approximation
+"(0.5, 1.0]","(0.0, 0.5]",0.1702,68154,Nz-only approximation
+"(0.5, 1.0]","(0.5, 1.0]",0.325,14769,Nz-only approximation
+"(0.5, 1.0]","(1.0, 2.0]",0.3532,15855,Nz-only approximation
+"(0.5, 1.0]","(2.0, 3.0]",0.4017,6971,Nz-only approximation
+"(0.5, 1.0]","(3.0, 4.0]",0.1989,1508,Nz-only approximation
+"(1.0, 1.5]","(0.0, 0.5]",0.7294,17001,Nz-only approximation
+"(1.0, 1.5]","(0.5, 1.0]",1.507,5374,Nz-only approximation
+"(1.0, 1.5]","(1.0, 2.0]",1.374,5239,Nz-only approximation
+"(1.0, 1.5]","(2.0, 3.0]",1.922,1717,Nz-only approximation
+"(1.0, 1.5]","(3.0, 4.0]",0.7246,414,Nz-only approximation
+"(1.5, 2.0]","(0.0, 0.5]",3.931,4477,Nz-only approximation
+"(1.5, 2.0]","(0.5, 1.0]",4.508,3128,Nz-only approximation
+"(1.5, 2.0]","(1.0, 2.0]",5.217,2511,Nz-only approximation
+"(1.5, 2.0]","(2.0, 3.0]",6.336,947,Nz-only approximation
+"(2.0, 3.0]","(0.0, 0.5]",9.21,2975,Nz-only approximation
+"(2.0, 3.0]","(0.5, 1.0]",9.93,2840,Nz-only approximation
+"(2.0, 3.0]","(1.0, 2.0]",10.49,3088,Nz-only approximation
+"(2.0, 3.0]","(2.0, 3.0]",10.76,1403,Nz-only approximation
+"(3.0, 4.5]","(0.0, 0.5]",12.38,719,Nz-only approximation
+"(3.0, 4.5]","(0.5, 1.0]",12.65,862,Nz-only approximation
+"(3.0, 4.5]","(1.0, 2.0]",15.46,1158,Nz-only approximation
+"(3.0, 4.5]","(2.0, 3.0]",11.52,330,Nz-only approximation

@@ -1,0 +1,21 @@
+variable,bin,hours,freeze_time_pct
+|bank| (deg),"[0,15)",506.7,0.4992
+|bank| (deg),"[15,30)",58.5,0.4072
+|bank| (deg),"[30,45)",59.66,0.6101
+|bank| (deg),"[45,60)",60.7,0.2435
+|bank| (deg),"[60,75)",41.96,0.2392
+|bank| (deg),"[75,90)",6.294,0.5939
+|bank| (deg),"[90,135)",2.141,5.73
+|bank| (deg),"[135,180.01)",2.045,28.39
+antenna elevation (deg),"[-90,-75)",0.5378,31.64
+antenna elevation (deg),"[-75,-60)",0.4873,31.83
+antenna elevation (deg),"[-60,-45)",0.4826,28.34
+antenna elevation (deg),"[-45,-30)",0.5534,18.47
+antenna elevation (deg),"[-30,-15)",0.7419,10.25
+antenna elevation (deg),"[-15,0)",1.382,4.546
+antenna elevation (deg),"[0,15)",6.585,0.8782
+antenna elevation (deg),"[15,30)",42.73,0.2687
+antenna elevation (deg),"[30,45)",61.77,0.2671
+antenna elevation (deg),"[45,60)",61.49,0.6475
+antenna elevation (deg),"[60,75)",68.62,0.4172
+antenna elevation (deg),"[75,90)",492.6,0.4863

@@ -1,0 +1,42 @@
+# Raw TPS DAS data and all intermediate products (regenerate with run_analysis.py)
+data/
+work/
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.parquet
+*.h5
+*.hdf5
+*.tmp
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+tps-env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+._*
+.vscode/
+.idea/
+*.swp
+*~
+
+# Credentials and personal configuration
+.env
+*.env
+*.pem
+*.key
+credentials*.json
+.claude/

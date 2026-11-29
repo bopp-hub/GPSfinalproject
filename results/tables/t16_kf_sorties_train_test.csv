@@ -1,0 +1,81 @@
+file,tail,n_pullup_miss,split
+Albrecht 12 Mar 140 Have Palpatine #10.csv,140,0,train
+Novak_21_Nov_T38_403_Aero_Data.csv,403,11,train
+Siphon 30 May 140 FQ Data.csv,140,10,train
+Nevala 15 Aug 140 TFB.csv,140,0,train
+Pattillo_16_April_302.csv,302,18,train
+Baxley 5 Apr 403 Turn Perf Data.csv,403,13,train
+Boswell 12 Apr 189 Cadet Flight.csv,189,15,train
+Petelletier & Sick 20 Oct 403 Aero Modelling.csv,403,13,train
+Hanjra 1 Jun 140 FQ Data Lat Dir.csv,140,13,train
+Reed 1 Mar TMP HQ Data.csv,unk,18,train
+Powell 19 May 140 FQ 2 Sortie.csv,140,4,train
+Todaro 21 May 140 FQ Data.csv,140,0,train
+Freeh_16_Nov_197.csv,197,17,train
+Dold 09 Jan 403 AeroMod.csv,403,12,train
+Kroll_7_Nov_403.csv,403,28,train
+Quinn_14_Nov_140.csv,140,5,train
+Rocha 26 May 403 FQ Data.csv,403,0,train
+Steighner_17_Apr_302.csv,302,1,train
+Caberto 24 apr 140 AeroMod.csv,140,15,train
+Baxter_5_Oct_197_A.csv,197,10,train
+Baxter_5_Oct_197_B.csv,197,36,train
+Hiltner 8 Apr 403 Stud FTT.csv,403,0,train
+Dillon_20210507_403_Aero_Mod.csv,403,11,train
+Baxter_20_Nov_T38_403_Aero_Mod.csv,403,17,train
+Romeyn & Eatan 20 Oct 403 Aero modelling .csv,403,13,train
+Dillon_20210518_403_Stud_FTT.csv,403,13,train
+Pallota 14 Apr 189 Cadet Flight.csv,189,23,train
+Whitney 15 July 140 FQ Data.csv,140,39,train
+Jiang 30 Sept 140 Stud Data.csv,140,0,train
+Caberto_Black_15_Mar_403_LA_Sawtooth_TurnPerf.csv,403,0,train
+Baxley 21 Apr 403 Aeromod Data.csv,403,42,train
+Castanet 14 May 197 Aeromod Reprocess.csv,197,17,train
+Novak_20_Aug_403_TFB_1534-1544_Timeslot.csv,403,0,train
+Ascencio 29 Feb 382 HQ Data.csv,382,13,train
+Schwemmer_18Jun20_403_FQ_Data.csv,403,0,train
+Dunham_16_Aug_140.csv,140,12,train
+Boots 16 Nov 140 Long FQ Data.csv,140,0,train
+Lechner_30_Aug_140_All.csv,140,26,train
+Thomas 19 May 140 FQ Lat Dir.csv,140,15,train
+Morgan 18 Sep 197 Stud FTT.csv,197,13,train
+Clites_20201103_140_Aero_Mod_2.csv,140,15,test
+Judy 2 Feb 197 FQ Data 1 File 2.csv,197,0,test
+Peterson_20210223_403_Aero_Mod.csv,403,13,test
+Hathaway_140_6_feb_1.csv,140,2,test
+Kenerly 9 Apr 403 Turn Perf.csv,403,0,test
+pimp 197 18 Mar 1130.csv,197,0,test
+Diamond 18 May 140 FQ Lat Dir.csv,140,0,test
+Denbin 7 Feb 382 HQ Data.csv,382,4,test
+Butcher_25_feb_403_Lat_Dir.csv,403,14,test
+Hubley_14_Feb_140.csv,140,13,test
+Elder 1 Sep 197 TFB.csv,197,0,test
+Rabe_11_June_T-38_197_Finnish.csv,197,10,test
+Szymanski 20 Apr 403 Cadet Flight.csv,403,13,test
+Nygard 3 Mar 403 pimptastic checkout.csv,403,0,test
+Brody 19 Apr 403 PCM000.csv,403,6,test
+Clarke 27 May 140 HSI Eval.csv,140,4,test
+Jiang_20201104_140_Stud_FTT.csv,140,18,test
+Romeyn 18 Oct 403 Aero Mod.csv,403,11,test
+Jensen 13 Mar 140.csv,140,0,test
+Sick 10 Jan 403 Target Demo.csv,403,0,test
+Kopriva_140_13_Dec.csv,140,0,test
+Reis 20 Sept 403.csv,403,18,test
+Brown 28 Apr 197 Aeromod Data.csv,197,12,test
+Lee 18 Dec 140 AI Data 2nd GO.csv,140,12,test
+Hulsey 17 Jan 403 AeroMod take 2.csv,403,18,test
+McDermott 13 Nov 302.csv,302,16,test
+Tung_15Jul2020_197_FQ_Data.csv,197,0,test
+Henderson_14_Nov_140.csv,140,11,test
+Buffer_Disco_11_Feb_403_.csv,403,10,test
+Hamidani 140 05 April.csv,140,20,test
+Snyder 21 Nov 140 Aeromod Data.csv,140,11,test
+Novak_13_Sep_197_ST_Climb_CA.csv,197,0,test
+Beast_19_Nov_403_Aero.csv,403,14,test
+Brown 22 May 140 FQ Data.csv,140,0,test
+Ketron_15_Nov_197_A.csv,197,23,test
+McCafferty 29 Apr 403 AeroMod.csv,403,18,test
+Clites_20201102_140_Aero_Mod.csv,140,13,test
+Smith_15_Nov_B.csv,unk,40,test
+Webb_11_Sep_403_Cruise_Data.csv,403,0,test
+Haggberg_22_Feb_Lat_dir_403.csv,403,10,test
