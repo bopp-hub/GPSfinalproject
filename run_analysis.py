@@ -10,6 +10,7 @@
 import json
 import pickle
 import sys
+import zlib
 from multiprocessing import Pool
 
 import numpy as np
@@ -45,7 +46,7 @@ def process_sortie(name):
     dst = C.WORK_DIR / "sorties" / (name + ".pkl")
     if dst.exists():
         return name
-    rng = np.random.default_rng(abs(hash(name)) % 2 ** 32)
+    rng = np.random.default_rng([C.SEED, zlib.crc32(name.encode())])   # per-sortie, stable across runs and processes
     f = pre.load(name)
     S = pre.screen(f, name)
     out = {"summary": S}

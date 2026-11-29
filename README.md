@@ -1,24 +1,27 @@
 # GPS performance in high-dynamic T-38 flight, and an adaptive GPS/INS Kalman filter
 
 AA272 (Stanford) graduate course project. Using USAF Test Pilot School T-38C flight-test data, we ask how
-aircraft attitude and acceleration affect GPS update continuity and consistency. We then use an independent
-inertial reference and a 6-state Kalman filter to bridge the GPS interruptions we find.
+aircraft attitude and acceleration affect GPS update continuity and consistency. We then use strapdown
+propagation of the separate DAS inertial sensors, and a 6-state Kalman filter, to bridge the GPS interruptions
+we find.
 
 Main findings (numbers in [`RESULTS.md`](RESULTS.md)):
-1. Recorded GPS positions **freeze in inverted flight**: multi-second holds that start about 2 s after rolling
-   inverted and end on rolling upright.
-2. In **upright** flight, single missed 4 Hz updates rise with **positive vertical acceleration** (pull-ups), not
-   with load factor as such. Level turns at the same g are unaffected.
-3. A calibrated DAS-only strapdown INS agrees with the next GPS fixes better than zero-order hold or
+1. Recorded GPS positions **freeze in inverted flight**: multi-second holds that start a median 1.6 s after
+   rolling past 90° bank and end a median 0.7 s after rolling upright.
+2. In **upright** flight, single missed recorded 4 Hz updates rise with **positive vertical acceleration**
+   (pull-ups), not with load factor as such. Level turns at the same g are unaffected.
+3. A calibrated DAS strapdown INS agrees with the next GPS fixes better than zero-order hold or
    constant-velocity propagation over 0.25–2 s, and bridges real missed updates.
 4. A 6-state Kalman filter with **load-factor-adaptive process noise (Q)** improves agreement with GPS and
    uncertainty consistency at high g. **Vertical-acceleration-adaptive measurement noise (R) alone makes it worse.**
 
 There is no independent truth reference. All navigation comparisons measure *consistency* with GPS (or with the
-GPS-aided EGI), not absolute accuracy.
+GPS-aided EGI), not absolute navigation accuracy. The DAS INS uses sensors separate from the EGI, but each
+window is initialized from GPS position and EGI velocity/attitude, and the DAS calibration is fitted against the
+EGI, so it is not statistically independent of GPS or the EGI.
 
 ## Data
-- **Source:** USAF TPS DAS archive (T-38C DAS data, approved for public release; release letter: `TPS DAS Public Release (approved).pdf`).
+- **Source:** USAF TPS DAS archive (T-38C DAS data, approved for public release; the release letter `TPS DAS Public Release (approved).pdf` is distributed with the archive and not included here).
 - **Format:** one CSV per recording, all channels resampled (sample-and-hold) to **20 Hz**. GPS position words update at **4 Hz**.
 - **Selection:** the pipeline uses the files whose header contains the T-38 GPS + EGI + DAS layout (`GPS_LAT_MIN`, `EGI_VN`, `NZ_NORMAL_ACCEL`, `EGI_ROLL_ANGLE`, ...): 984 files and about 121 GB.
 - **The data are publishable but not included here because of their size.** Put the CSVs in one folder and point `GPS_DATA_DIR` at it.
@@ -40,7 +43,7 @@ src/preprocessing.py    loading, screening and duplicates, fault detection, GPS 
 src/navigation.py       frames, geodesy, the calibrated DAS strapdown mechanization
 src/calibration.py      DAS scale/bias/sign/lag calibration vs EGI, error statistics, lever arm, nav-frame acceleration
 src/gps_analysis.py     GPS epochs, freezes, missed updates vs attitude/acceleration, matched comparison, latency fits
-src/ins_analysis.py     short-horizon DAS-only propagation, baselines, missed-update bridging, uncertainty budget
+src/ins_analysis.py     short-horizon DAS strapdown propagation, baselines, missed-update bridging, uncertainty budget
 src/kalman_filter.py    6-state position/velocity Kalman filter (standard, adaptive Q, adaptive R)
 src/filter_eval.py      event windows, train/test tuning, held-out evaluation
 src/plotting.py         the ten final figures
@@ -54,7 +57,7 @@ Python ≥ 3.11 (developed with 3.12.3, numpy 2.5, pandas 3.0, scipy 1.18, matpl
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests            # synthetic tests, no flight data needed (about 1 s)
+python -m pytest tests            # synthetic tests, no flight data needed (a few seconds)
 ```
 
 ## Reproducing the results
@@ -69,7 +72,9 @@ python run_analysis.py ins        # inertial navigation: tables t12-t15, figure 
 python run_analysis.py kf         # Kalman filters (train/test): tables t16-t20, figures 7-10
 ```
 Results go to `results/` (override with `GPS_RESULTS_DIR`). `python run_analysis.py all` runs every stage.
-The train/test split and every random choice use fixed seeds, so reruns are deterministic.
+The train/test split and every random choice use fixed seeds (per-sortie generators are seeded from `SEED` and
+the file name), so reruns are deterministic. `process` skips sorties already in `GPS_WORK_DIR/sorties`; delete
+that folder to recompute them.
 
 ## Method summary
 - **Screening.**
@@ -82,22 +87,25 @@ The train/test split and every random choice use fixed seeds, so reruns are dete
 - **Fix-clock reconstruction.**
   - Fixes lie on a uniform 4 Hz clock. Their 20 Hz arrival jitter (±0.07 s) is removed with a 41-fix running-median offset.
   - After an apparent gap, the number of elapsed fix periods is taken from the receiver's own data: displacement ÷ (`GPS_SPEED` × 0.25 s). A late-arriving fix is therefore not counted as a missed update.
-  - Horizontal GPS position lags the EGI by 0.175 s and altitude by 0.225 s; both were fitted on training sorties and checked on held-out ones.
-- **DAS calibration.** Per-sortie scale, bias, sign and lag against the EGI. Channels that are poorly determined, e.g. the weakly excited Ny, fall back to unit scale plus a median offset. Inertial windows always use the calibration from the *other* half of the sortie.
-- **Strapdown.** Local-level NED mechanization:
+  - GPS altitude lags the EGI by 0.225 s. Horizontal position lags by 0.15–0.175 s (a flat minimum; 0.175 s is used). Both were fitted on training sorties and checked on held-out ones.
+- **DAS calibration.** Per-sortie scale, bias, sign and lag against the GPS-aided EGI. Channels that are poorly determined, e.g. the weakly excited Ny, fall back to unit scale plus a median offset. Inertial windows always use the calibration from the *other* half of the sortie.
+- **Strapdown.** Each window starts at a fresh GPS fix with GPS position and EGI velocity and attitude; afterwards only the calibrated DAS accelerometers and gyros are used. Local-level NED mechanization:
   - Rodrigues attitude update from DAS gyros;
   - earth and transport rate;
   - Somigliana gravity;
   - Coriolis term;
-  - DAS-to-EGI lever arm of 10.6 ft (estimated from the data).
+  - DAS-to-EGI lever arm of 10.6 ft (`config.py`, estimated from the data; the final per-sortie median in t15 is 10.7 ft).
 - **Kalman filter.**
   - State [p, v] in NED. The strapdown's per-step acceleration is the control input, and attitude is propagated externally and not estimated.
   - White-acceleration Q with optional load-factor term κ. GPS position updates at fresh fixes only. Optional vertical-acceleration term λ in R. Joseph-form update.
-  - q₀, κ and λ are tuned on 40 training sorties by matching median NIS to χ² medians, then evaluated on 40 held-out sorties.
+  - Data set: 80 sorties **enriched for GPS interruption events**, namely the 50 inertially screened sorties with the most natural pull-up missed updates plus 30 random others, split 40/40 at random by sortie.
+  - q₀, κ and λ are tuned on the 40 training sorties by matching median NIS to χ² medians, then evaluated on the 40 held-out sorties.
 
 ## Assumptions and limitations
-- **No ground truth.** GPS and EGI are not independent (the EGI is GPS-aided), so every residual is a consistency measure.
+- **No ground truth.** GPS and EGI are not independent (the EGI is GPS-aided), so every residual is a consistency measure. Agreement with GPS is not absolute navigation accuracy.
+- **The DAS INS is not statistically independent of the EGI.** It uses separate sensors, but GPS/EGI initialization and EGI-based calibration. Its agreement with EGI dead reckoning is therefore supporting, not independent, evidence.
 - **A "missed update" means only that no new GPS word appears in the DAS record.** No receiver status was recorded (satellites, lock, C/N0), so loss of lock cannot be confirmed and the cause is not identified.
-- **Antenna position is assumed** to be at the EGI point. Some inputs to the uncertainty budget are also assumptions (EGI attitude 0.1°, velocity 0.3 ft/s).
+- **Antenna geometry is assumed.** "Antenna elevation" and "antenna above/below the horizon" are a geometric proxy: the aircraft body-up axis, as for a dorsal antenna. The actual antenna installation was not confirmed. The antenna position is likewise assumed to be at the EGI point. Some inputs to the uncertainty budget are also assumptions (EGI attitude 0.1°, velocity 0.3 ft/s).
+- **The Kalman-filter data set is enriched for GPS interruptions,** so its event mix is not representative of the archive.
 - **The 6-state filter does not estimate attitude.** Open-loop gyro attitude drift limits it at high g.
 - **Data coverage:** almost no data above 6 g. Inverted-flight inertial results rest on few events.

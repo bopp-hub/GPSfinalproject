@@ -1,13 +1,16 @@
 # Results summary
 
 All numbers come from `python run_analysis.py all`; tables are in `results/tables`, figures in `results/figures`.
-There is no truth reference: every GPS-vs-EGI or GPS-vs-INS number measures **consistency, not accuracy**. A
-"missed update" means only that no new GPS word appears in the DAS record. The receiver's lock or validity state
-was not recorded.
+There is no truth reference: every GPS-vs-EGI or GPS-vs-INS number measures **consistency, not absolute
+navigation accuracy**. A "missed update" means only that no new GPS word appears in the DAS record. The
+receiver's lock or validity state was not recorded, so loss of lock is not established. The DAS INS uses separate
+sensors but GPS/EGI initialization and EGI-based calibration, so it is not statistically independent of the EGI
+or of EGI dead reckoning. "Antenna elevation" is the elevation of the aircraft body-up axis: a geometric proxy for
+an assumed dorsal antenna, not a confirmed antenna installation.
 
 ## Data (t01, t02)
-- **Screening.** 984 T-38 GPS/EGI files → 897 flights. Excluded: 47 with EGI fault frames, 19 duplicates, and 8 with grossly inconsistent GPS/EGI time bases.
-- **Kept:** **844 sorties, 738 airborne hours, 6 tails.** Inertial analyses use the 616 sorties that also have healthy DAS accelerometers and gyros.
+- **Screening.** 984 T-38 GPS/EGI files → 897 flights. Excluded: files with EGI fault frames (47 among all 984 files), duplicates (19 among all files), and 8 flights with grossly inconsistent GPS/EGI time bases.
+- **Kept:** **844 sorties, 738 airborne hours, 8 tails.** Inertial analyses use the 616 sorties that also have healthy DAS accelerometers and gyros.
 - **Load-factor exposure:**
 
 | Nz ≥ | Upright | Steep bank | Inverted | Sorties |
@@ -19,7 +22,7 @@ was not recorded.
 
 ## 1. GPS position freezes in inverted flight (fig01, fig02; t03, t04)
 - **Freeze share by bank angle** (share of moving time inside a freeze, i.e. > 1 s without a fresh fix): below 0.7 % at |bank| < 90°, **5.7 %** at 90–135°, and **28 %** at 135–180°.
-- **Antenna below the horizon:** 18–32 %.
+- **Freeze share by antenna-elevation proxy** (body-up axis): 18–32 % below −30°, 4.5–10 % at −30° to 0°, and below 0.9 % above the horizon.
 - **Inverted episodes containing a freeze:** 16–20 % of episodes shorter than 5 s, 29 % at 5–10 s, **62 %** at 10–20 s and **64 %** beyond 20 s (95 % sortie-bootstrap CIs in t04; 2,860 episodes).
 - **Timing:** freezes start a median 1.6 s after rolling past 90° and end a median 0.7 s after rolling upright.
 
@@ -42,7 +45,7 @@ In steep bank at the same Nz the rate stays at or below 1 %.
 | \|Vertical acceleration\| | Pull-up | Push-over |
 |---|---|---|
 | 1–1.5 g | 1.07 % | 0.27 % |
-| 1.5–2 g | 4.5 % | 1.2 % (n = 568) |
+| 1.5–2 g | 4.5 % | 1.2 % (n = 604) |
 
 Upright push-overs beyond 1.5 g are rare.
 
@@ -60,14 +63,17 @@ Upright push-overs beyond 1.5 g are rare.
 - Horizontal position: −0.15 to −0.175 s (flat minimum; −0.175 s used).
 - A first-order lag adds nothing. In pull-ups, held-out vertical error stays at 9.0 ft, against 0.22 ft at low dynamics, so no stationary delay model explains the vertical discrepancy.
 
-## 3. Independent inertial navigation (fig06; t12–t15)
+## 3. DAS inertial navigation (fig06; t12–t15)
+Separate DAS sensors; each window starts from GPS position and EGI velocity/attitude, and the DAS calibration is
+fitted against the EGI.
+
 **DAS sensors** (t15):
-- **Scale:** Nx 0.97, Nz 0.98. Gyro scale 0.96–0.99 on most sorties, but 2.7–4.4× on a subset. Yaw is sign-reversed on every sortie.
+- **Scale:** Nx 0.97, Nz 0.98. Gyro scale 0.96–0.99 on most sorties, but 2.7–4.4× on a subset. Yaw is sign-reversed (yaw scale p10–p90: −1.98 to −0.92).
 - **5-min bias wander:** Nx 7 mg, Nz 17 mg, gyros 0.10–0.12 °/s.
-- **Steady-flight noise:** gyros about 1.7 °/s (aliased vibration), against 0.11–0.15 °/s for the EGI (q, r).
+- **Steady-flight noise:** gyros 1.6–2.3 °/s (aliased vibration), against 0.11–0.15 °/s for the EGI (q, r).
 - **Lever arm:** DAS **10.7 ft aft** of the EGI.
 
-**DAS-only strapdown vs the next GPS fixes,** median 3-D (ft, t12):
+**DAS strapdown vs the next GPS fixes,** median 3-D (ft, t12):
 
 | Horizon | 0.25 s | 0.5 s | 1 s | 2 s | 5 s | 10 s |
 |---|---|---|---|---|---|---|
@@ -81,17 +87,17 @@ Upright push-overs beyond 1.5 g are rare.
 
 **Bridging real single missed updates** (t13, 0.5 s ahead):
 - In pull-ups the post-gap fix is **38 ft** from the DAS-INS prediction, and 38 ft from EGI-DR, against **11 ft** for matched normal 0.5 s spans.
-- Two independent inertial predictions agree with each other while the post-gap GPS fix steps away.
+- The DAS-INS and EGI-DR predictions agree with each other while the post-gap GPS fix steps away. Both start from the same GPS/EGI state and the DAS is calibrated against the EGI, so this is supporting, not independent, evidence.
 - For the same gaps, ZOH gives 446 ft and constant GPS velocity 69 ft.
 
 **Uncertainty budget** (t14):
-- **Dominant terms:** accelerometer bias and Nz scale (× load factor at high g), gyro bias beyond about 2 s, and noise. The GPS-initialization terms are treated as correlated.
+- **Dominant terms:** GPS fix noise at the shortest horizons; GPS time offset and antenna lever arm at high dynamics; accelerometer bias and Nz scale (× load factor at high g), gyro bias beyond about 2 s, and noise. The GPS-initialization terms are treated as correlated.
 - **Low dynamics:** the predicted INS − GPS 68th percentile matches the observed within a factor of 1–3.
-- **High dynamics:** observed is 3–20× the prediction. Unmodelled dynamic terms remain, e.g. EGI latency inside EGI-DR and the GPS vertical behaviour.
+- **High dynamics:** observed INS − GPS is 3–4.5× the prediction, and observed INS − EGI-DR 3–22×. Unmodelled dynamic terms remain, e.g. EGI latency inside EGI-DR and the GPS vertical behaviour.
 
 ## 4. Kalman filters (fig07–fig10; t16–t20)
 **Setup:**
-- 80 screened sorties, 40 train / 40 test by sortie (seed 272); 11,000 event windows.
+- 80 sorties **enriched for GPS interruption events**: the 50 inertially screened sorties with the most natural pull-up missed updates, plus 30 random others. Split 40 train / 40 test by sortie (seed 272); 11,000 event windows. Event rates in this set are not representative of the archive.
 - **Tuned on training sorties only:** q₀ = 1 ft²/s³, κ = 10, λ = 1000 ft² (R only) or 100 (Q+R).
 - **R from residuals:** σ_h = 0.77 ft, σ_V0 = 0.13 ft.
 
@@ -122,17 +128,17 @@ Vertical 2σ coverage on natural pull-up misses: KF-std 2 %, KF-Q+R 68 %.
 - **Adaptive Q is the useful adaptation.** It improves both GPS agreement and consistency.
 - **Adaptive R alone degrades agreement in turns and pull-ups:** it trusts drifting open-loop gyro attitude.
 - Adaptive R does improve vertical consistency. Q+R is the best-calibrated filter.
-- On artificial pull-up gaps, KF-QR is no better than KF-std in discrepancy; the sensitivity of κ and λ is in t20.
-- No 6-state filter with gyro attitude matches the privileged INS restart. Using EGI attitude closes most of the gap in turns (3.5 ft).
+- On artificial 0.5–1 s pull-up gaps, KF-QR is no better than KF-std in discrepancy (17.2 vs 12.3 ft, 30.7 vs 29.3 ft); at 2–5 s it is 5–10 % better. The sensitivity of κ and λ is in t20.
+- In straight-level flight and pull-ups, no 6-state filter with gyro attitude matches the privileged INS restart. In 1 s level turns KF-Q and KF-QR do (5.6 and 6.5 vs 8.3 ft). With EGI attitude, KF-QR reaches 3.5 ft in 1 s turns.
 - **Inverted freezes:** 51 test events, inconclusive.
 
 ## 5. Evidence classification
 | Level | Statements |
 |---|---|
-| **Established** (robust to every check) | Inverted flight goes with GPS position freezes. Positive vertical acceleration goes with single missed updates in upright flight, independent of the acceleration estimate, timing reconstruction, tail, airspeed and altitude. Pull-ups have far more missed updates than matched level turns. Short DAS-only propagation agrees with later GPS better than ZOH or constant velocity. Adaptive Q improves GPS agreement and NIS consistency. Adaptive R alone degrades agreement |
+| **Established** (robust to every check) | Inverted flight goes with GPS position freezes. Positive vertical acceleration goes with single missed updates in upright flight, independent of the acceleration estimate, timing reconstruction, tail, airspeed and altitude. Pull-ups have far more missed updates than matched level turns. Short DAS strapdown propagation agrees with later GPS better than ZOH or constant velocity. Adaptive Q improves GPS agreement and NIS consistency. Adaptive R alone degrades agreement |
 | **Empirical association** | The direction asymmetry (firm to 1.5 g). Post-gap vertical steps in pull-ups. The period-2 alternation of consecutive 4 Hz fixes |
 | **Plausible, untested** | Receiver fix-validation or dynamics limits under sustained positive vertical acceleration. Antenna sky masking when inverted |
-| **Not claimed** | Absolute GPS accuracy. Loss of lock. Any result above about 5 g |
+| **Not claimed** | Absolute GPS or navigation accuracy. Loss of lock. The actual antenna installation. Statistical independence of the DAS INS from the EGI. Any result above about 5 g |
 
 ## 6. Changes relative to the earlier exploratory reports
 The consolidated code reproduces the earlier component results exactly. The loader, freshness detector, fix clock, calibration, strapdown (≤ 10⁻⁶ ft) and Kalman filter were all regression-tested against the original scripts on real sorties. Differences in aggregate numbers come from four deliberate, documented corrections:

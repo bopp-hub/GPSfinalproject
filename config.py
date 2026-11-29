@@ -19,10 +19,12 @@ G = 32.174                   # ft/s^2 per g
 KT_PER_FTS = 0.592484        # ft/s -> kt
 WGS_A, WGS_E2, OMEGA_E = 20925646.3, 6.69437999014e-3, 7.292115e-5   # ft, -, rad/s
 
-# GPS position words lag the EGI by these amounts (held-out constant-delay fits; RESULTS.md section 2).
+# GPS position words lag the EGI by these amounts (held-out fits, RESULTS.md section 2; the horizontal minimum
+# is flat over 0.15-0.175 s).
 TAU_H = -0.175               # s, horizontal position
 TAU_V = -0.225               # s, altitude
-# DAS accelerometer package relative to the EGI, body FRD (ft): median of per-sortie lever-arm fits.
+# DAS accelerometer package relative to the EGI, body FRD (ft): fixed from per-sortie lever-arm fits
+# (the final per-sortie median in t15 is 10.7 ft).
 LEVER_DAS_FT = np.array([-10.6, -0.67, 0.47])
 R_ANT_FT = -LEVER_DAS_FT     # GPS antenna relative to DAS (antenna ASSUMED at the EGI point)
 KNOWN_TAILS = ("140", "179", "189", "197", "302", "382", "403", "404")
