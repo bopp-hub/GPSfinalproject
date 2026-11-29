@@ -9,7 +9,7 @@ or of EGI dead reckoning. "Antenna elevation" is the elevation of the aircraft b
 an assumed dorsal antenna, not a confirmed antenna installation.
 
 ## Data (t01, t02)
-- **Screening.** 984 T-38 GPS/EGI files → 897 flights. Excluded: files with EGI fault frames (47 among all 984 files), duplicates (19 among all files), and 8 flights with grossly inconsistent GPS/EGI time bases.
+- **Screening.** 984 T-38 GPS/EGI files → 897 flights → 844 sorties after removing, in order, 33 with EGI fault frames, 12 duplicate recordings, and 8 with grossly inconsistent GPS/EGI time bases.
 - **Kept:** **844 sorties, 738 airborne hours, 8 tails.** Inertial analyses use the 616 sorties that also have healthy DAS accelerometers and gyros.
 - **Load-factor exposure:**
 
@@ -77,9 +77,9 @@ fitted against the EGI.
 
 | Horizon | 0.25 s | 0.5 s | 1 s | 2 s | 5 s | 10 s |
 |---|---|---|---|---|---|---|
-| Low dynamics: INS / CV-GPS / ZOH | 1.2 / 2.4 / 150 | 0.40 / 2.5 / 299 | 0.93 / 5.3 / 598 | 2.7 / 11.6 / 1194 | 15 / 35 | 65 / 92 |
+| Low dynamics: INS / CV-GPS / ZOH | 1.2 / 2.4 / 149 | 0.40 / 2.5 / 298 | 0.93 / 5.3 / 596 | 2.7 / 11.5 / 1190 | 15 / 35 | 65 / 93 |
 | Level turn: INS / CV-GPS | 2.4 / 6.0 | 3.5 / 15 | 7.8 / 50 | 19 / 173 | 72 / 966 | 233 / 3548 |
-| Pull-up: INS / CV-GPS | 4.8 / 5.4 | 8.2 / 12 | 17.6 / 42 | 35 / 158 | 76 / 836 | 171 / 2504 |
+| Pull-up: INS / CV-GPS | 4.8 / 5.4 | 8.2 / 12 | 17.6 / 42 | 35 / 158 | 76 / 836 | 171 / 2507 |
 | Pull-up: \|INS − EGI-DR\| | 0.80 | 1.8 | 4.5 | 12 | 49 | 147 |
 
 - The low-dynamics 0.25 s value is set by a period-2 alternation of about 1.2 ft between consecutive 4 Hz GPS fixes.

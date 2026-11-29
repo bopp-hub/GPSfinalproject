@@ -1,7 +1,7 @@
 vertical_accel,kind,n,n_sorties,ins_p50,egidr_p50,cvegi_p50,cvgps_p50,zoh_p50
-|av| < 0.5 g,missed-fix bridge,1518,396,0.6687,0.5322,0.704,3.253,313.2
-|av| < 0.5 g,control: two normal steps,220027,522,0.9294,0.7159,1.778,4.292,331.9
+|av| < 0.5 g,missed-fix bridge,1521,397,0.6709,0.5344,0.7044,3.259,313.7
+|av| < 0.5 g,control: two normal steps,219850,521,0.9321,0.7179,1.791,4.324,332.2
 av 0.5-1.5 g,missed-fix bridge,411,166,43.46,43.45,47.04,78.88,423.5
-av 0.5-1.5 g,control: two normal steps,37295,458,2.88,2.2,5.083,9.492,400
+av 0.5-1.5 g,control: two normal steps,37264,460,2.881,2.198,5.086,9.492,400.1
 av >= 1.5 g,missed-fix bridge,1317,172,38.36,38.49,43.83,68.89,445.6
-av >= 1.5 g,control: two normal steps,15309,285,10.74,9.648,10.51,12.93,433.7
+av >= 1.5 g,control: two normal steps,15306,285,10.76,9.654,10.51,12.93,433.8
