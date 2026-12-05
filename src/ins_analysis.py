@@ -20,7 +20,7 @@ PRED = {"ins": "DAS-only INS", "egidr": "EGI-DR (privileged)", "cvegi": "CV-EGI 
 MAX_WINDOWS = 3000
 
 
-def _windows_for(f, E, ev, tf, cal, rng):
+def _windows_for(f, E, ev, tf, rng):
     """Window starts: every fix that begins a single missed fix, every fix in dynamic flight, 3 % of the rest."""
     te = tf + C.TAU_H
     valid = (f["moving"] & f["acc_ok"]).astype(int); cv = np.r_[0, np.cumsum(valid)]
@@ -46,7 +46,7 @@ def _windows_for(f, E, ev, tf, cal, rng):
 
 def sortie_windows(f, E, geo, cal, rng):
     ev, tf = geo[0], geo[1]
-    rows = _windows_for(f, E, ev, tf, cal, rng)
+    rows = _windows_for(f, E, ev, tf, rng)
     if len(rows) < 5:
         return None, None
     I0 = np.array([r[0] for r in rows]); S0 = np.array([r[1] for r in rows])

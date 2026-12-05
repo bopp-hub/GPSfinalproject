@@ -1,4 +1,4 @@
-"""Frames, geodesy and the calibrated DAS strapdown mechanization (the single implementation used everywhere)."""
+"""Frames, geodesy and the calibrated DAS strapdown mechanization."""
 import numpy as np
 
 import config as C

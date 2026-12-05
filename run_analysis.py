@@ -99,8 +99,11 @@ def all_epochs(R, SUM):
 def stage_gps():
     R, SUM = load_sorties()
     use = SUM.file[SUM.usable].tolist()
+    fl = (SUM.category == "flight") & ~SUM.egi_fault
     save(pd.DataFrame([dict(files=len(SUM), flight=int((SUM.category == "flight").sum()), egi_fault=int(SUM.egi_fault.sum()),
-                            duplicates=int(SUM.duplicate.sum()), usable_sorties=len(use), airborne_h=SUM.airborne_h[SUM.usable].sum(),
+                            duplicates=int((fl & SUM.duplicate).sum()),
+                            gps_egi_inconsistent=int((fl & ~SUM.duplicate & ~SUM.gps_egi_consistent).sum()),
+                            usable_sorties=len(use), airborne_h=SUM.airborne_h[SUM.usable].sum(),
                             ins_sorties=int(SUM.ins_ok.sum()), tails=SUM["tail"][SUM.usable].nunique())]), "t01_screening.csv")
     X = pd.DataFrame([R[n]["exposure"] for n in use])
     save(pd.DataFrame([dict(nz_ge_g=t, **{f"{c}_min": X[f"{c}_ge{t}"].sum() / 60 for c in ("upright", "steep", "inverted")},
@@ -144,7 +147,7 @@ def stage_ins():
     lo = E[E.normal & (E.c_min >= 0.5) & (E.av_egi.abs() < 0.3) & (E.ah_egi < 0.3)].resv
     sig = float(1.4826 * np.median(np.abs(lo - lo.median())))
     stats = [R[n]["stats"] for n in names if "stats" in R[n]]
-    B, mag = ins.error_budget([R[n]["sens"] for n in names if R[n].get("sens") is not None], stats, T, sig)
+    B, _ = ins.error_budget([R[n]["sens"] for n in names if R[n].get("sens") is not None], stats, T, sig)
     save(B, "t14_ins_uncertainty_budget.csv")
     St = pd.DataFrame(stats)
     save(St.median().rename("median").to_frame().join(St.quantile(0.1).rename("p10")).join(St.quantile(0.9).rename("p90"))

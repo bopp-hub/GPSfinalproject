@@ -170,7 +170,6 @@ def test_adaptive_r_and_q():
 def test_kf_tracks_noisy_gps_through_a_gap():
     rng = np.random.default_rng(3)
     nst = 280
-    tt = np.arange(nst + 1) * C.DT
     acc = np.c_[np.zeros(nst), np.zeros(nst), -2 * C.G * (np.arange(nst) > 100)]
     truth = np.zeros((nst + 1, 3)); v = np.array([700.0, 0, 0])
     for k in range(nst):

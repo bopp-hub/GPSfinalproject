@@ -3,6 +3,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.stats import chi2
 
 import config as C
 
@@ -119,7 +120,7 @@ def fig06_ins_horizon(Hs):
         a.set_xscale("log"); a.set_yscale("log"); a.set_xticks(t.horizon_s); a.set_xticklabels([f"{h:g}" for h in t.horizon_s])
         a.set_xlabel("propagation time (s)"); a.set_title(f"{reg} (n~{int(t.n.median())})")
     ax[0].set_ylabel("median |prediction - later GPS fix| (ft)"); ax[0].legend(fontsize=7)
-    fig.suptitle("Independent DAS strapdown: discrepancy vs propagation duration")
+    fig.suptitle("DAS-only strapdown: discrepancy vs propagation duration")
     _save(fig, "fig06_ins_discrepancy_vs_duration.png", "Windows start at a fresh GPS fix (GPS position, EGI velocity/attitude); "
           "calibration from the other half of the sortie. Agreement with GPS is not accuracy.")
 
@@ -185,7 +186,7 @@ def fig10_consistency(NIS, growth):
     for m in ("KF-std", "KF-Q", "KF-R", "KF-QR"):
         t = NIS[NIS.method == m]
         ax[0].plot(range(len(t)), t.nis_median, "o-", color=COL[m], label=m)
-    ax[0].axhline(2.366, color="k", ls=":", label="chi-square(3) median")
+    ax[0].axhline(chi2.median(3), color="k", ls=":", label="chi-square(3) median")
     ax[0].set_xticks(range(len(t))); ax[0].set_xticklabels(t.aup_band_g); ax[0].set_yscale("log")
     ax[0].set_xlabel("vertical acceleration at update (g)"); ax[0].set_ylabel("median NIS of regular updates"); ax[0].legend(fontsize=7)
     for a, reg in zip(ax[1:], ("straight-level", "pull-up")):

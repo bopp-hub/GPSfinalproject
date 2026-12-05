@@ -28,7 +28,7 @@ EGI, so it is not statistically independent of GPS or the EGI.
 - **Selection:** the pipeline uses the files whose header contains the T-38 GPS + EGI + DAS layout (`GPS_LAT_MIN`, `EGI_VN`, `NZ_NORMAL_ACCEL`, `EGI_ROLL_ANGLE`, ...): 984 files and about 121 GB.
 - **The data are publishable but not included here because of their size.** Put the CSVs in one folder and point `GPS_DATA_DIR` at it.
 
-Channels used (units established in the project; see `src/preprocessing.py`):
+Channels used (units as handled in `src/preprocessing.py`):
 
 | Group | Channels |
 |---|---|
@@ -74,8 +74,7 @@ python run_analysis.py ins        # inertial navigation: tables t12-t15, figure 
 python run_analysis.py kf         # Kalman filters (train/test): tables t16-t20, figures 7-10
 ```
 Results go to `results/` (override with `GPS_RESULTS_DIR`). `python run_analysis.py all` runs every stage.
-The train/test split and every random choice use fixed seeds (per-sortie generators are seeded from `SEED` and
-the file name), so reruns are deterministic. `process` skips sorties already in `GPS_WORK_DIR/sorties`; delete
+Every random choice uses a fixed seed (the train/test split and the per-sortie generators derive from `SEED`, the latter combined with the file name; event sampling in `src/filter_eval.py` uses fixed constants), so reruns are deterministic. `process` skips sorties already in `GPS_WORK_DIR/sorties`; delete
 that folder to recompute them.
 
 ## Method summary
@@ -83,6 +82,8 @@ that folder to recompute them.
   - Keep `flight` files only: GPS/EGI present and at least 5 min airborne.
   - Drop files with EGI full-scale fault frames.
   - Drop duplicate recordings (same IRIG start and sample count).
+  - Drop sorties with grossly inconsistent GPS/EGI time bases.
+  - Reject corrupted GPS words (minutes ≥ 60 or impossible degrees).
   - DAS accelerometer samples are valid only if each axis is within 0.5 g of the EGI-derived body specific force. This catches whole-channel failures that decay to about −12.7 g.
   - Inertial work also requires a healthy DAS Nz and DAS gyros that correlate with the EGI.
 - **GPS freshness.** A new measurement is a change of the latitude/longitude/altitude words. Held words are never re-used.

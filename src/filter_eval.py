@@ -37,25 +37,24 @@ def select_sorties(SUM):
     return pick[["file", "tail", "n_pullup_miss", "split"]]
 
 
-def _events(E, tf):
+def _events(E):
     E = E.copy()
-    E["fix"] = E["fixidx"]
     run_ok = (E.step == 1).astype(int)
     E["next20_normal"] = run_ok[::-1].rolling(21, min_periods=21).sum()[::-1] >= 21
     ev = []
     nat = E[E.missed & E.disp_ratio.between(1.6, 2.4) & (E.c_min >= 0.5) & ~E.near_inv]
     for _, r in nat.sample(min(len(nat), 60), random_state=1).iterrows():
         reg = "pull-up" if r.av >= 1.5 else ("straight-level" if abs(r.av) < 0.3 and r.ah < 0.3 else "other")
-        ev.append((int(r.fix), int(r.fix) + 1, (), "natural missed fix", reg, 0.5))
+        ev.append((int(r.fixidx), int(r.fixidx) + 1, (), "natural missed fix", reg, 0.5))
     for _, r in E[(E.step >= 4) & (E.step <= 20) & (E.c_min < 0)].head(30).iterrows():
-        ev.append((int(r.fix), int(r.fix) + 1, (), "inverted freeze", "inverted", float(r.step) * C.GPS_PERIOD))
+        ev.append((int(r.fixidx), int(r.fixidx) + 1, (), "inverted freeze", "inverted", float(r.step) * C.GPS_PERIOD))
     cand = {"straight-level": E.next20_normal & (E.av.abs() < 0.3) & (E.ah < 0.3) & (E.c_min >= 0.5),
             "level turn": E.next20_normal & (E.ah >= 2) & (E.av.abs() < 0.5) & (E.c_min >= 0),
             "pull-up": E.next20_normal & (E.av >= 1.5) & (E.c_min >= 0.5)}
     for reg, m in cand.items():
         c = E[m]
         for _, r in c.sample(min(len(c), 12), random_state=2).iterrows():
-            e = int(r.fix)
+            e = int(r.fixidx)
             for W in WITHHOLD:
                 k = int(round(W / C.GPS_PERIOD))
                 ev.append((e, e + k, tuple(range(e + 1, e + k)), "artificial withholding", reg, W))
@@ -70,7 +69,7 @@ def build_windows(f, E, cal, name, split):
     te_h, te_v = tf + C.TAU_H, tf + C.TAU_V
     valid = (f["moving"] & f["acc_ok"]).astype(int); cv = np.r_[0, np.cumsum(valid)]
     W = []
-    for e, j_end, withheld, typ, reg, Wd in _events(E, tf):
+    for e, j_end, withheld, typ, reg, Wd in _events(E):
         if j_end >= len(tf) or not (np.isfinite(tf[e]) and np.isfinite(tf[j_end])):
             continue
         w0 = int(np.searchsorted(tf, tf[e] - PRE_S))

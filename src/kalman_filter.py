@@ -27,7 +27,7 @@ DEFAULT = dict(q0=1.0, kappa=0.0, sh=1.0, sv0=1.0, lam=0.0, sp0=3.0, sv_init=1.0
 
 
 def strapdown_inputs(f, starts, nst, P, attitude="das"):
-    """Control input u = per-step NED acceleration of the existing strapdown, plus attitude, load factor and
+    """Control input u = per-step NED acceleration of the strapdown, plus attitude, load factor and
     vertical acceleration (g) per step."""
     Pos, Vel, Att = propagate(f, starts, nst, P, attitude)
     u = np.diff(Vel, axis=1) / DT

@@ -1,4 +1,4 @@
-"""Paths and constants. Override paths with environment variables; nothing machine-specific is hard-coded."""
+"""Paths and constants. Override paths with environment variables."""
 import os
 from pathlib import Path
 

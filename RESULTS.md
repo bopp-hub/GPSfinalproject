@@ -139,14 +139,3 @@ Vertical 2σ coverage on natural pull-up misses: KF-std 2 %, KF-Q+R 68 %.
 | **Empirical association** | The direction asymmetry (firm to 1.5 g). Post-gap vertical steps in pull-ups. The period-2 alternation of consecutive 4 Hz fixes |
 | **Plausible, untested** | Receiver fix-validation or dynamics limits under sustained positive vertical acceleration. Antenna sky masking when inverted |
 | **Not claimed** | Absolute GPS or navigation accuracy. Loss of lock. The actual antenna installation. Statistical independence of the DAS INS from the EGI. Any result above about 5 g |
-
-## 6. Changes relative to the earlier exploratory reports
-The consolidated code reproduces the earlier component results exactly. The loader, freshness detector, fix clock, calibration, strapdown (≤ 10⁻⁶ ft) and Kalman filter were all regression-tested against the original scripts on real sorties. Differences in aggregate numbers come from four deliberate, documented corrections:
-1. **The late-fix time-tag correction is now applied everywhere**; previously it was used only in the filter study.
-   - The upright 1 g missed-update baseline falls from 0.32 % to 0.045 %, because most low-dynamics "misses" were late arrivals.
-   - High-g rates are essentially unchanged: 3–4 g 6.4 → 6.1 %, 4–5 g 10.5 → 10.3 %.
-   - The matched pull-up/turn risk ratio therefore rises from 41 to 184.
-   - Freeze statistics now use reconstructed fix times. At 135–180° bank the freeze share is 33 % → 28 %; for inverted episodes > 20 s it is 78 % → 64 %.
-2. **Corrupted GPS words are rejected** (minutes ≥ 60 or impossible degrees; 6 sorties, mostly four Evans recordings).
-3. **8 sorties with inconsistent GPS/EGI time bases are excluded**: 852 → 844 sorties.
-4. **Gyro health is screened with a self-contained DAS-vs-EGI correlation test** instead of an external label table. This changes the inertial sorties and the Kalman-filter selection slightly: KF test values moved by 0–4 ft, and every conclusion is unchanged.
