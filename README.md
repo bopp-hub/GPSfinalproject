@@ -12,8 +12,10 @@ Main findings (numbers in [`RESULTS.md`](RESULTS.md)):
    (pull-ups), not with load factor as such. Level turns at the same g are unaffected.
 3. A calibrated DAS strapdown INS agrees with the next GPS fixes better than zero-order hold or
    constant-velocity propagation over 0.25–2 s, and bridges real missed updates.
-4. A 6-state Kalman filter with **load-factor-adaptive process noise (Q)** improves agreement with GPS and
-   uncertainty consistency at high g. **Vertical-acceleration-adaptive measurement noise (R) alone makes it worse.**
+4. A 6-state Kalman filter with **load-factor-adaptive process noise (Q)** gives the best agreement on
+   artificial GPS gaps. Adding **vertical-acceleration-adaptive measurement noise (R)** gives the most
+   consistent uncertainty (median NIS closest to 2.37) and the best agreement after natural missed updates in
+   pull-ups. **Adaptive R alone makes it worse.**
 
 There is no independent truth reference. All navigation comparisons measure *consistency* with GPS (or with the
 GPS-aided EGI), not absolute navigation accuracy. The DAS INS uses sensors separate from the EGI, but each
