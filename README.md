@@ -1,6 +1,6 @@
 # GPS performance in high-dynamic T-38 flight, and an adaptive GPS/INS Kalman filter
 
-AA272 (Stanford) graduate course project. Using USAF Test Pilot School T-38C flight-test data, we ask how
+AA272 graduate course project. Using USAF Test Pilot School T-38C flight-test data, we ask how
 aircraft attitude and acceleration affect GPS update continuity and consistency. We then use strapdown
 propagation of the separate DAS inertial sensors, and a 6-state Kalman filter, to bridge the GPS interruptions
 we find.
